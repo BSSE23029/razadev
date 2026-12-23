@@ -215,7 +215,7 @@ export const portfolio = {
 
   socials: [
     { label: 'GitHub', url: 'https://github.com/bsse23029' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/mukarram-raza-4599762ab/' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/mukarram-raza/' },
     { label: 'Scholar', url: 'https://scholar.google.com/citations?user=0gtxh8EAAAAJ&hl=en' },
     { label: 'Website', url: 'https://razadev.pages.dev' },
   ],
