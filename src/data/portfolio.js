@@ -226,7 +226,7 @@ export const portfolio = {
     location: 'Lahore, Pakistan',
     pdf: '/muhammad-mukarram-raza-cv.pdf',
     github: 'https://github.com/BSSE23029',
-    linkedin: 'https://www.linkedin.com/in/mukarram-raza-4599762ab/',
+    linkedin: 'https://www.linkedin.com/in/mukarram-raza/',
     summary: 'Software Engineer focused on Flutter mobile development, TypeScript/NestJS backends, and applied AI. Comfortable moving between user-facing product work and the systems that support it.',
     highlights: [
       { label: 'Focus', value: 'Flutter · TypeScript/NestJS · Applied AI' },
