@@ -6,14 +6,15 @@ const line = v => String(v ?? '').replace(/\s+/g, ' ').trim();
 
 const safe = v => v.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
-// The email itself. Mail apps only trust tables and inline styles.
+// The email itself. Mail apps only trust tables and inline styles. The header is one
+// picture because Gmail's dark mode recolours backgrounds but leaves pictures alone.
 export function letter({name, email, about, site, when}) {
   const font = "font-family:'IBM Plex Sans',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
   const reply = `mailto:${encodeURIComponent(email).replace('%40', '@')}?subject=${encodeURIComponent('Re: Your enquiry')}`;
   return `<!doctype html><html lang="en"><body style="margin:0;padding:0;background:#f4f7fc">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7fc"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #dde4f0;border-radius:14px;overflow:hidden">
-<tr><td style="background:#16203a;padding:24px 32px"><img src="${site}/img/email-logo.png" width="120" alt="RAZA" style="display:block;border:0;color:#ffffff;${font};font-size:20px;font-weight:600"></td></tr>
+<tr><td style="padding:0;line-height:0"><img src="${site}/img/email-header.png" width="600" alt="RAZA" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding:32px 32px 0;${font}">
 <p style="margin:0 0 6px;font-size:14px;font-weight:600;color:#1f4fa8">New enquiry</p>
 <h1 style="margin:0 0 4px;font-size:26px;line-height:1.25;font-weight:600;color:#16203a">${safe(name)}</h1>
