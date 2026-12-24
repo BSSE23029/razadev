@@ -1,0 +1,25 @@
+# razadev
+
+The website of [Mukarram Raza](https://github.com/BSSE23029), software engineer: **[razadev.pages.dev](https://razadev.pages.dev)**
+
+It is a set of plain pages built by a small Go program that uses only the standard library. The pages can be read without JavaScript.
+
+- [Services](https://razadev.pages.dev/services/), [work](https://razadev.pages.dev/work/) and [research](https://razadev.pages.dev/research/)
+- [Play chess-go](https://razadev.pages.dev/chess/), my chess engine, compiled to WebAssembly. The code is in [chess-go](https://github.com/BSSE23029/chess-go)
+- [A year on GitHub](https://razadev.pages.dev/year/), drawn as a city from my public contributions
+- A SQL console on every page. Press `/` and ask it something
+
+## Run it
+
+```sh
+go run . -serve :8080
+```
+
+| Path | What is in it |
+| --- | --- |
+| `main.go` | Builds the pages, sitemap and headers into `dist` |
+| `year.go` | Reads the GitHub calendar and draws the city |
+| `facts.go` | Structured data that ties the site to GitHub, ORCID and Google Scholar |
+| `pages/` | The words |
+| `static/` | Styles, script, fonts and pictures |
+| `data/` | Projects, tools and the last saved calendar |
