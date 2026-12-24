@@ -87,7 +87,7 @@ func find(p chess.Position) *Puzzle {
 }
 
 func main() {
-	seconds, want, name := flag.Int("seconds", 40, "how long to look"), flag.Int("n", 366, "how many to keep"), flag.String("o", "data/puzzles.json", "where to save, adding to what is there")
+	seconds, want, name := flag.Int("seconds", 40, "how long to look"), flag.Int("n", 1100, "how many to keep"), flag.String("o", "data/puzzles.json", "where to save, adding to what is there")
 	from := flag.Int64("seed", 1, "change this to find different puzzles")
 	flag.Parse()
 	end := time.Now().Add(time.Duration(*seconds) * time.Second)
@@ -142,14 +142,17 @@ func main() {
 	for _, p := range all {
 		old[p.FEN] = true
 	}
+	fresh := []*Puzzle{}
 	for _, p := range append(quiet, loud...) {
 		if !old[p.FEN] {
-			all = append(all, p)
+			fresh = append(fresh, p)
 		}
 	}
+	// New ones go at the end, so the days already planned do not change.
+	rand.New(rand.NewSource(*from)).Shuffle(len(fresh), func(i, j int) { fresh[i], fresh[j] = fresh[j], fresh[i] })
+	all = append(all, fresh...)
 	fmt.Println("quiet", len(quiet), "forcing", len(loud))
 	all = all[:min(len(all), *want)]
-	rand.New(rand.NewSource(7)).Shuffle(len(all), func(i, j int) { all[i], all[j] = all[j], all[i] })
 	b, _ := json.Marshal(all)
 	if err := os.WriteFile(*name, b, 0o644); err != nil {
 		panic(err)
