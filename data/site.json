@@ -1,0 +1,140 @@
+{
+ "projects": [
+  {
+   "id": "chess-go",
+   "name": "chess-go",
+   "lang": "Go",
+   "ver": "v0.1.1",
+   "lic": "MIT",
+   "doi": "10.5281/zenodo.25599302",
+   "about": "Chess for your terminal",
+   "what": "Chess for your terminal: play a friend, a bot or someone across the network.",
+   "how": "Rules, search, terminal app and match server are separate parts. The server checks every move, and the WebSocket framing is written by hand.",
+   "result": "Two direct dependencies, move counts that match the known values, and an engine small enough to run on this page.",
+   "title": "chess-go: Chess for your terminal",
+   "url": "https://github.com/BSSE23029/chess-go"
+  },
+  {
+   "id": "portunus",
+   "name": "Portunus",
+   "lang": "Rust",
+   "ver": "v0.1.0",
+   "lic": "MIT",
+   "doi": "10.5281/zenodo.25599228",
+   "about": "P2P building blocks",
+   "what": "Building blocks for peer-to-peer systems, with a gRPC control plane.",
+   "how": "Small crates for strict parsing, UDP trackers, peer messages and storage. Each one assumes the network is hostile, so everything has a limit.",
+   "result": "No unsafe code, parsing without copying, and storage that recovers from a crash halfway through a write.",
+   "title": "Portunus: P2P building blocks",
+   "url": "https://github.com/BSSE23029/portunus"
+  },
+  {
+   "id": "netscope",
+   "name": "netscope",
+   "lang": "Go",
+   "ver": "v0.1.0",
+   "lic": "MIT",
+   "doi": "10.5281/zenodo.25599656",
+   "about": "HTTP packet dissector",
+   "what": "Shows every byte of an HTTP request, from the wire to the JSON.",
+   "how": "It listens passively, parses Ethernet, IPv4 and TCP by hand, puts the stream back together and explains each layer.",
+   "result": "No proxy and no changes to your app. It also decodes JWTs and flags readable passwords and tokens.",
+   "title": "netscope: HTTP packet dissector",
+   "url": "https://github.com/BSSE23029/netscope"
+  },
+  {
+   "id": "aws_url_shortner",
+   "name": "Rad Link",
+   "lang": "Dart",
+   "ver": "v1.0.0",
+   "lic": "MIT",
+   "doi": "10.5281/zenodo.25599660",
+   "about": "Serverless URL shortener",
+   "what": "A URL shortener with live click analytics.",
+   "how": "A Flutter app in front of API Gateway, Lambda and a single DynamoDB table. Cognito handles sign-in.",
+   "result": "One call loads the whole dashboard, and a slow country lookup never holds up a redirect.",
+   "title": "Rad Link: Serverless URL shortener",
+   "url": "https://github.com/BSSE23029/aws_url_shortner"
+  },
+  {
+   "id": "oauth_2-1",
+   "name": "oauth-2-1",
+   "lang": "Rust",
+   "ver": "v0.1.0",
+   "lic": "MIT",
+   "doi": "10.5281/zenodo.25599212",
+   "about": "OAuth for microcontrollers",
+   "what": "OAuth 2.1-style authorization for devices too small for a heap.",
+   "how": "Client and server in fixed memory you size at compile time, with PKCE and refresh tokens that rotate.",
+   "result": "A stolen refresh token shuts down its whole family, and a session survives losing power.",
+   "title": "oauth-2-1: OAuth for microcontrollers",
+   "url": "https://github.com/BSSE23029/oauth_2-1"
+  },
+  {
+   "id": "VGG16-Transfer-Learning",
+   "name": "TB classifier",
+   "lang": "Python",
+   "ver": "v1.0.1",
+   "lic": "GPL-3.0",
+   "doi": "10.5281/zenodo.25599671",
+   "about": "Chest X-ray classifier",
+   "what": "Sorts chest X-rays into healthy, sick or tuberculosis. For research only, not for diagnosis.",
+   "how": "VGG16 pre-trained on ImageNet, with a small classifier trained on the public TBX11K dataset.",
+   "result": "Published at IEEE ICIC 2025, with the trained model and sample X-rays included.",
+   "title": "TB classifier: Chest X-ray classifier",
+   "url": "https://github.com/BSSE23029/VGG16-Transfer-Learning"
+  }
+ ],
+ "stack": [
+  [
+   "AI",
+   "Python, TensorFlow, PyTorch, LangChain"
+  ],
+  [
+   "Mobile",
+   "Flutter, Dart, Swift, React Native, Xcode, Android Studio, CocoaPods, Firebase"
+  ],
+  [
+   "Web",
+   "JavaScript, TypeScript, React, Next.js, Node.js"
+  ],
+  [
+   "Cloud",
+   "Docker, AWS, Kubernetes"
+  ],
+  [
+   "Databases",
+   "PostgreSQL, MongoDB, Redis"
+  ],
+  [
+   "Systems",
+   "Rust, Go, C++"
+  ]
+ ],
+ "links": [
+  [
+   "LinkedIn",
+   "https://www.linkedin.com/in/mukarram-raza"
+  ],
+  [
+   "GitHub",
+   "https://github.com/BSSE23029"
+  ],
+  [
+   "Email",
+   "mailto:contact.raza.dev@gmail.com"
+  ],
+  [
+   "Google Scholar",
+   "https://scholar.google.com/citations?user=0gtxh8EAAAAJ&hl=en"
+  ],
+  [
+   "ORCID",
+   "https://orcid.org/0009-0004-1955-8458"
+  ],
+  [
+   "Discord",
+   "https://discord.com/users/764126578971246612"
+  ]
+ ]
+}
