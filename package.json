@@ -1,18 +1,8 @@
 {
-  "name": "razadev-portfolio",
-  "version": "1.0.0",
+  "name": "razadev",
   "private": true,
-  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "perf:check": "npm run build && node scripts/check-bundle.mjs"
-  },
-  "devDependencies": {
-    "vite": "^8.2.2"
-  },
-  "dependencies": {
-    "three": "^0.185.1"
+    "build": "go run .",
+    "dev": "go run . -serve :8080"
   }
 }
