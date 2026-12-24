@@ -5,7 +5,9 @@ The website of [Mukarram Raza](https://github.com/BSSE23029), software engineer:
 It is a set of plain pages built by a small Go program that uses only the standard library. The pages can be read without JavaScript.
 
 - [Services](https://razadev.pages.dev/services/), [work](https://razadev.pages.dev/work/) and [research](https://razadev.pages.dev/research/)
-- [Play chess-go](https://razadev.pages.dev/chess/), my chess engine, compiled to WebAssembly. The code is in [chess-go](https://github.com/BSSE23029/chess-go)
+- [See your app](https://razadev.pages.dev/your-app/), a small restaurant, shop or salon where the customer's phone and the office screen share the same data
+- [Play chess-go](https://razadev.pages.dev/chess/), my chess engine, compiled to WebAssembly. The code is in [chess-go](https://github.com/BSSE23029/chess-go). There is a new mate-in-two puzzle every day, found by the same engine
+- [Look inside](https://razadev.pages.dev/look-inside/) a web request, read by [netscope](https://github.com/BSSE23029/netscope), or a torrent file, read by the parser in [Portunus](https://github.com/BSSE23029/portunus)
 - [A year on GitHub](https://razadev.pages.dev/year/), drawn as a city from my public contributions
 - A SQL console on every page. Press `/` and ask it something
 

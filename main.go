@@ -20,6 +20,9 @@ import (
 	"time"
 )
 
+// scripts are loaded only on the page that needs them.
+var scripts = map[string]string{"your-app": "your-app.js", "look-inside": "look-inside/look.js", "chess": "chess/puzzle.js"}
+
 // Base is the address of the live site. Change it here if the domain changes.
 const Base = "https://razadev.pages.dev"
 
@@ -60,7 +63,9 @@ var all = []Page{
 	{"tools", "Tools", "Tools and Technologies - Mukarram Raza", "The languages, frameworks, databases and cloud tools Mukarram Raza works with, including Flutter, React, Next.js, Node.js, Python, Go, Rust, AWS and PostgreSQL."},
 	{"resume", "Résumé", "Résumé - Mukarram Raza, Software Engineer", "Read or download the one-page résumé of Mukarram Raza, software engineer: experience, projects, published research and technical skills."},
 	{"research", "Research", "Research and Software Releases - Mukarram Raza", "IEEE research on tuberculosis classification from chest X-rays by Muhammad Mukarram and co-authors, plus open source releases archived with permanent DOIs."},
-	{"chess", "Chess", "Play chess-go, a Chess Engine Written in Go - Mukarram Raza", "Play chess in your browser against chess-go, an open source engine written in Go by Mukarram Raza. Four levels, with nothing to install."},
+	{"your-app", "See your app", "See Your App: a Working Mobile App Example - Mukarram Raza", "Enter your business name and try a working example of a mobile app and office system for a restaurant, shop or salon. Free, with nothing to install."},
+	{"chess", "Chess", "Play chess-go, a Chess Engine Written in Go - Mukarram Raza", "Play chess in your browser against chess-go, an open source engine written in Go by Mukarram Raza. Four levels and a new mate-in-two puzzle every day."},
+	{"look-inside", "Look inside", "Look Inside a Web Request or Torrent File - Mukarram Raza", "See what a web request or a torrent file contains, explained in plain words. Read in your browser with netscope and Portunus, and never uploaded."},
 	{"year", "A year on GitHub", "A Year on GitHub - Mukarram Raza", "A year of Mukarram Raza's GitHub contributions drawn as a city, with one tower for every day."},
 	{"courses", "Coursework", "Software Engineering Coursework and Labs - Mukarram Raza", "Coursework and lab projects by Mukarram Raza at Information Technology University: algorithms, operating systems, machine learning, Kubernetes, React and more."},
 }
@@ -114,7 +119,8 @@ const layout = `<!doctype html>
 <body>{{.GoTop}}{{.Top}}<main>
 {{.Body}}</main>{{.End}}
 <script src="/site.js?v={{.JS}}"></script>
-</body>
+{{if .Extra}}<script src="{{.Extra}}"></script>
+{{end}}</body>
 </html>
 `
 
@@ -146,6 +152,16 @@ func releases(s Site) string {
 		fmt.Fprintf(&b, `<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="https://doi.org/%s">doi.org/%s</a></td></tr>`, p.ID, p.Ver, p.Lic, p.DOI, p.DOI)
 	}
 	return b.String() + "</table>"
+}
+
+// writePuzzles saves each chess puzzle in its own small file and returns how many there are.
+func writePuzzles() string {
+	var all []json.RawMessage
+	must(json.Unmarshal([]byte(read(data, "data/puzzles.json")), &all))
+	for i, p := range all {
+		write(fmt.Sprintf("chess/puzzles/%d.json", i), p)
+	}
+	return fmt.Sprint(len(all))
 }
 
 func build() {
@@ -184,19 +200,24 @@ func build() {
 	}
 	shell := template.Must(template.New("page").Parse(layout))
 	render := func(p Page, body, graph string) []byte {
+		extra := scripts[p.Slug]
+		if extra != "" {
+			extra = "/" + extra + "?v=" + sum([]byte(read(static, "static/"+extra)))
+		}
 		var out bytes.Buffer
 		must(shell.Execute(&out, map[string]any{
 			"Slug": p.Slug, "Title": p.Title, "Desc": p.Desc, "URL": Base + p.Path(), "Base": Base, "Me": me,
-			"Missing": graph == "", "Graph": graph, "CSS": sum(css), "JS": sum(js), "Body": body,
+			"Missing": graph == "", "Graph": graph, "CSS": sum(css), "JS": sum(js), "Body": body, "Extra": extra,
 			"GoTop": read(pages, "pages/_gotop.html"), "Top": current(read(pages, "pages/_top.html"), p), "End": read(pages, "pages/_end.html"),
 		}))
 		return out.Bytes()
 	}
+	puzzles := writePuzzles()
 	var index strings.Builder
 	for _, p := range all {
 		var body bytes.Buffer
 		t := template.Must(template.New(p.Slug).Parse(read(pages, "pages/"+p.Slug+".html")))
-		must(t.Execute(&body, map[string]string{"Facts": year.facts(), "Year": year.draw(), "Releases": releases(site)}))
+		must(t.Execute(&body, map[string]string{"Puzzles": puzzles, "Facts": year.facts(), "Year": year.draw(), "Releases": releases(site)}))
 		write(strings.TrimPrefix(p.Path(), "/")+"index.html", render(p, body.String(), graph(p, site)))
 		fmt.Fprintf(&index, "<url><loc>%s</loc></url>\n", html.EscapeString(Base+p.Path()))
 	}

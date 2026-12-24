@@ -1,0 +1,18 @@
+[package]
+name = "torrent-reader"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+portunus-bencode = { git = "https://github.com/BSSE23029/portunus", rev = "038fef65eb1340bdf6df979dda8e8d5d7b8b8810" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+codegen-units = 1
+strip = true
