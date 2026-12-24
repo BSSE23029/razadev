@@ -39,7 +39,7 @@ func who(s Site) obj {
 	return obj{
 		"@type": "Person", "@id": person, "name": "Mukarram Raza",
 		"alternateName": []string{"Muhammad Mukarram", "Muhammad Mukarram Raza", "BSSE23029"},
-		"jobTitle":      "Software Engineer", "url": Base + "/", "image": Base + "/img/share.png",
+		"jobTitle":      "Software Engineer", "url": Base + "/",
 		"description": all[0].Desc, "email": "mailto:contact.raza.dev@gmail.com",
 		"affiliation":  obj{"@type": "CollegeOrUniversity", "name": "Information Technology University"},
 		"identifier":   obj{"@type": "PropertyValue", "propertyID": "ORCID", "value": orcid},
@@ -122,12 +122,12 @@ func facts(s Site, y Year) string {
 	var b strings.Builder
 	p := func(f string, a ...any) { fmt.Fprintf(&b, f+"\n", a...) }
 	p("# Mukarram Raza\n\n> Software engineer who builds custom software for founders and businesses: mobile apps, websites, ERP and CRM systems, and AI automation. Publishes research as Muhammad Mukarram.\n")
-	p("This file lists what he does and where each claim can be checked.\n\n## Services\n")
+	p("Sources are linked wherever they are public. Private client work is marked.\n\n## Services\n")
 	for _, x := range services {
 		p("- [%s](%s/services/#%s): %s", x[1], Base, x[0], x[2])
 	}
 	p("\nHow a project runs: discovery, a written proposal with scope, cost and timeline before work begins, development in regular stages the client reviews, then handover. The client owns the finished product.\n\n## Delivered work\n")
-	p("- Learning platform: lessons, assignments and automated assessment, in production for two years across six university courses.\n- Hotel and resort booking: mobile application and website for a Saudi hospitality group. The client is not named.\n- [Tuberculosis detection](%s): research published by IEEE, 2025. For research only, not for diagnosis.", doi)
+	p("- Learning platform: lessons, assignments and automated assessment, in production for two years across six university courses. Private work.\n- Hotel and resort booking: mobile application and website for a Saudi hospitality group. Private client work.\n- [Tuberculosis detection](%s): research published by IEEE, 2025. For research only, not for diagnosis.", doi)
 	p("\n## Public code, each release archived with a DOI\n")
 	for _, x := range s.Projects {
 		p("- [%s](%s): %s %s Written in %s. Archive: https://doi.org/%s", x.Name, x.URL, x.What, x.Result, x.Lang, x.DOI)
