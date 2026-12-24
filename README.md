@@ -20,6 +20,7 @@ go run . -serve :8080
 | `main.go` | Builds the pages, sitemap and headers into `dist` |
 | `year.go` | Reads the GitHub calendar and draws the city |
 | `facts.go` | Structured data that ties the site to GitHub, ORCID and Google Scholar |
+| `functions/` | Sends the contact form. Needs the `RESEND_API_KEY` secret on Cloudflare |
 | `pages/` | The words |
 | `static/` | Styles, script, fonts and pictures |
 | `data/` | Projects, tools and the last saved calendar |
