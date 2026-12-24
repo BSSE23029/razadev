@@ -58,8 +58,10 @@ function report(r) {
   if (r.body?.trim()) rows.push(['Content', r.body.trim(), r.json ? 'The data being sent, in a common format called JSON' : 'The data being sent']);
   $('#ro').replaceChildren(el('div', {class: 'finds'}, ...findings(r)), el('h3', {}, 'What each part says'), table(['Part', 'Value', 'Meaning'], rows), ...bytes(r));
 }
-let W, ready;
+let W, ready, asked; // asked: the button was pressed for the text now in the box
+const clear = () => { asked = false; $('#ro').replaceChildren(); };
 function look() {
+  asked = true;
   if (ready) return W.postMessage($('#rq').value);
   if (W) return;
   $('#rs').textContent = 'Loading netscope...';
@@ -68,8 +70,8 @@ function look() {
   W.onerror = fail;
   W.onmessage = ({data: d}) => {
     if (d.failed) return fail();
-    if (d.ready) { ready = true; $('#rs').textContent = ''; if ($('#rq').value.trim()) look(); return; }
-    report(JSON.parse(d));
+    if (d.ready) { ready = true; $('#rs').textContent = ''; if (asked) look(); return; }
+    if (asked) report(JSON.parse(d));
   };
   W.postMessage(null);
 }
@@ -77,12 +79,12 @@ const own = EXAMPLES.length;
 const mark = i => picks.forEach((b, n) => b.setAttribute('aria-pressed', n == i));
 let mineText = '';
 const picks = [...EXAMPLES, ['Your own']].map(([t, v], i) => el('button', {type: 'button', onclick: () => {
-  $('#rq').value = i == own ? mineText : v; mark(i); $('#ro').replaceChildren();
-  if (i == own) $('#rq').focus(); else if (ready) look();
+  $('#rq').value = i == own ? mineText : v; mark(i); clear();
+  if (i == own) $('#rq').focus();
 }}, t));
 $('#ex').append(...picks);
 $('#rq').value = EXAMPLES[0][1]; mark(0);
-$('#rq').oninput = () => { mineText = $('#rq').value; mark(own); };
+$('#rq').oninput = () => { clear(); mineText = $('#rq').value; mark(own); };
 $('#ri').onclick = look;
 
 } else {
