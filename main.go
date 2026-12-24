@@ -102,7 +102,8 @@ const layout = `<!doctype html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mukarram Raza, software engineer">
 <meta name="twitter:card" content="summary_large_image">{{end}}
-<link rel="icon" href="/img/favicon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=2">
 {{range .Me}}<link rel="me" href="{{html .}}">
 {{end}}<link rel="alternate" type="text/plain" href="/llms.txt" title="Facts and sources about Mukarram Raza">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
