@@ -50,9 +50,9 @@ function bytes(r) {
     const fields = r.blocks[i]?.fields;
     info.replaceChildren(el('p', {}, LAYERS[i][1]), fields ? table(['Part', 'Value'], fields.map(f => [f.name, f.value])) : '');
   };
-  const keys = LAYERS.map(([t], i) => el('button', {type: 'button', class: 'l' + i, onclick: () => pick(i)}, t));
+  const keys = LAYERS.map(([t], i) => el('button', {type: 'button', onclick: () => pick(i)}, t));
   pick(1);
-  return [el('h3', {}, 'How it travels'), el('p', {class: 'mut'}, 'On the wire your request is wrapped in three more layers. The addresses here are examples, not yours. Choose a layer to see its bytes.'), el('div', {class: 'keys'}, ...keys), grid, info];
+  return [el('h3', {}, 'How it travels'), el('p', {class: 'mut'}, 'On the wire your request is wrapped in three more layers. The addresses here are examples, not yours. Choose a layer to see its bytes.'), el('div', {class: 'seg keys', role: 'group', 'aria-label': 'Layers'}, ...keys), grid, info];
 }
 function report(r) {
   if (r.error) return $('#ro').replaceChildren(card('med', 'This does not look like a web request', r.error));
