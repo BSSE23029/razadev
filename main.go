@@ -21,7 +21,7 @@ import (
 )
 
 // scripts are loaded only on the page that needs them.
-var scripts = map[string]string{"your-app": "your-app.js", "web-request": "look-inside/look.js", "torrent": "look-inside/look.js", "chess": "chess/puzzle.js"}
+var scripts = map[string]string{"your-app": "your-app.js", "web-request": "look-inside/look.js", "torrent": "look-inside/look.js", "chess": "chess/puzzle.js", "plan": "plan.js", "break-my-login": "break-login.js"}
 
 // Base is the address of the live site. Change it here if the domain changes.
 const Base = "https://razadev.pages.dev"
@@ -63,6 +63,8 @@ var all = []Page{
 	{"tools", "Tools", "Tools and Technologies - Mukarram Raza", "The languages, frameworks, databases and cloud tools Mukarram Raza works with, including Flutter, React, Next.js, Node.js, Python, Go, Rust, AWS and PostgreSQL."},
 	{"resume", "Résumé", "Résumé - Mukarram Raza, Software Engineer", "Read or download the one-page résumé of Mukarram Raza, software engineer: experience, projects, published research and technical skills."},
 	{"research", "Research", "Research and Software Releases - Mukarram Raza", "IEEE research on tuberculosis classification from chest X-rays by Muhammad Mukarram and co-authors, plus open source releases archived with permanent DOIs."},
+	{"plan", "Plan your project", "Plan Your Project: Cost Calculator and Brief - Mukarram Raza", "Work out what manual work costs your business each year, see what one system changes, and write a one-page project brief you can send or save."},
+	{"break-my-login", "Break my login", "Break My Login: Five Login Attacks Explained - Mukarram Raza", "Try five well-known login tricks on a pretend shop, then see how a careful login stops each one. Runs in your browser with invented data."},
 	{"your-app", "See your app", "See Your App: a Working Mobile App Example - Mukarram Raza", "Enter your business name and try a working example of a mobile app and office system for a restaurant, shop or salon. Free, with nothing to install."},
 	{"chess", "Chess", "Play chess-go, a Chess Engine Written in Go - Mukarram Raza", "Play chess in your browser against chess-go, an open source engine written in Go by Mukarram Raza. Four levels and a new mate-in-two puzzle every day."},
 	{"web-request", "Look inside a web request", "Look Inside a Web Request, Explained - Mukarram Raza", "Paste a web request and see what it reveals, from passwords to login passes, explained in plain words. It is read in your browser and never uploaded."},
