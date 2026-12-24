@@ -21,7 +21,7 @@ import (
 )
 
 // scripts are loaded only on the page that needs them.
-var scripts = map[string]string{"your-app": "your-app.js", "look-inside": "look-inside/look.js", "chess": "chess/puzzle.js"}
+var scripts = map[string]string{"your-app": "your-app.js", "web-request": "look-inside/look.js", "torrent": "look-inside/look.js", "chess": "chess/puzzle.js"}
 
 // Base is the address of the live site. Change it here if the domain changes.
 const Base = "https://razadev.pages.dev"
@@ -65,7 +65,8 @@ var all = []Page{
 	{"research", "Research", "Research and Software Releases - Mukarram Raza", "IEEE research on tuberculosis classification from chest X-rays by Muhammad Mukarram and co-authors, plus open source releases archived with permanent DOIs."},
 	{"your-app", "See your app", "See Your App: a Working Mobile App Example - Mukarram Raza", "Enter your business name and try a working example of a mobile app and office system for a restaurant, shop or salon. Free, with nothing to install."},
 	{"chess", "Chess", "Play chess-go, a Chess Engine Written in Go - Mukarram Raza", "Play chess in your browser against chess-go, an open source engine written in Go by Mukarram Raza. Four levels and a new mate-in-two puzzle every day."},
-	{"look-inside", "Look inside", "Look Inside a Web Request or Torrent File - Mukarram Raza", "See what a web request or a torrent file contains, explained in plain words. Read in your browser with netscope and Portunus, and never uploaded."},
+	{"web-request", "Look inside a web request", "Look Inside a Web Request, Explained - Mukarram Raza", "Paste a web request and see what it reveals, from passwords to login passes, explained in plain words. It is read in your browser and never uploaded."},
+	{"torrent", "Look inside a torrent file", "Torrent File Viewer: See What Is Inside - Mukarram Raza", "Open a torrent file and see its files, sizes, pieces, trackers and fingerprint without downloading anything. It is read in your browser and never uploaded."},
 	{"year", "A year on GitHub", "A Year on GitHub - Mukarram Raza", "A year of Mukarram Raza's GitHub contributions drawn as a city, with one tower for every day."},
 	{"courses", "Coursework", "Software Engineering Coursework and Labs - Mukarram Raza", "Coursework and lab projects by Mukarram Raza at Information Technology University: algorithms, operating systems, machine learning, Kubernetes, React and more."},
 }

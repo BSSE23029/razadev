@@ -8,12 +8,9 @@ const el = (tag, props = {}, ...kids) => {
 };
 const table = (head, rows) => el('div', {class: 'scroll', tabindex: 0}, el('table', {}, el('tr', {}, ...head.map(h => el('th', {scope: 'col'}, h))), ...rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c))))));
 
-// tabs
-const tabs = [$('#t1'), $('#t2')], show = i => tabs.forEach((t, n) => { t.setAttribute('aria-selected', n == i); t.tabIndex = n == i ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = n != i; });
-tabs.forEach((t, i) => { t.onclick = () => { show(i); history.replaceState(null, '', i ? '#torrent' : location.pathname); }; t.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { show(1 - i); tabs[1 - i].focus(); } }; });
-if (location.hash == '#torrent') show(1);
+function card(level, title, ...text) { return el('div', {class: 'find ' + level}, el('b', {}, title), ...text.map(t => typeof t == 'string' ? el('p', {}, t) : t)); }
 
-// a web request
+if ($('#rq')) {
 const pass = (o => [{alg: 'HS256', typ: 'JWT'}, o].map(x => btoa(JSON.stringify(x)).replace(/=+$/, '')).join('.') + '.ZXhhbXBsZS1vbmx5')({userId: 42, name: 'Sam', role: 'customer', exp: 1767225600});
 const EXAMPLES = [
   ['Sign in', `POST /login HTTP/1.1\nHost: shop.example\nUser-Agent: Mozilla/5.0 (iPhone)\nContent-Type: application/json\n\n{"email": "sam@example.com", "password": "Summer2026!"}`],
@@ -26,7 +23,6 @@ const MEANS = {host: 'The website being asked', 'user-agent': 'Your browser and 
 const DOES = {GET: 'Asks for something', POST: 'Sends something', PUT: 'Replaces something', PATCH: 'Changes part of something', DELETE: 'Removes something', HEAD: 'Asks only for the details', OPTIONS: 'Asks what is allowed'};
 const LAYERS = [['Local network', 'Which device passes it to which.'], ['Internet address', 'Which computer it comes from and which one it is for.'], ['Connection', 'Keeps the pieces in order and notices if one goes missing.'], ['The request', 'The message itself, as shown above.']];
 
-function card(level, title, ...text) { return el('div', {class: 'find ' + level}, el('b', {}, title), ...text.map(t => typeof t == 'string' ? el('p', {}, t) : t)); }
 function findings(r) {
   const out = [], query = new Set(r.query?.map(x => x.name));
   for (const f of r.findings || []) {
@@ -89,7 +85,7 @@ $('#rq').value = EXAMPLES[0][1]; mark(0);
 $('#rq').oninput = () => { mineText = $('#rq').value; mark(own); };
 $('#ri').onclick = look;
 
-// a torrent file
+} else {
 const size = n => { const u = ['bytes', 'KB', 'MB', 'GB', 'TB']; let i = 0; while (n >= 1000 && i < 4) { n /= 1000; i++; } return (i ? n.toFixed(n < 10 ? 1 : 0) : n) + ' ' + u[i]; };
 let T;
 const parser = () => T ||= fetch('/look-inside/torrent_reader.wasm').then(r => r.arrayBuffer()).then(b => WebAssembly.instantiate(b, {})).then(m => m.instance.exports).catch(e => { T = null; throw e; });
@@ -125,4 +121,5 @@ const dz = $('#dz');
 ['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('over'); }));
 ['dragleave', 'drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove('over'); }));
 dz.addEventListener('drop', e => mineFile(e.dataTransfer.files[0]));
+}
 })();
