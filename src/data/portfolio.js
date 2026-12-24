@@ -194,10 +194,10 @@ export const portfolio = {
       url: 'https://github.com/BSSE23029/netscope',
     },
     {
-      period: 'Flutter · mobile tooling',
-      title: 'Roxum IDE',
-      detail: 'A mobile-first Flutter code editor with terminal workflows, Git/GitHub tooling, AI assistance and a Rust-backed editor engine.',
-      url: 'https://github.com/BSSE23029/roxum-ide',
+      period: 'Protocols · Rust',
+      title: 'OAuth 2.1 Core',
+      detail: 'Allocation-free no_std Rust protocol core with PKCE, refresh-token rotation and client/server state machines for embedded systems.',
+      url: 'https://github.com/BSSE23029/oauth_2-1',
     },
     {
       period: 'Low-level systems',
