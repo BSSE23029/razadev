@@ -221,7 +221,7 @@ func build() {
 	for _, p := range all {
 		var body bytes.Buffer
 		t := template.Must(template.New(p.Slug).Parse(read(pages, "pages/"+p.Slug+".html")))
-		must(t.Execute(&body, map[string]string{"Puzzles": puzzles, "Facts": year.facts(), "Year": year.draw(), "Releases": releases(site)}))
+		must(t.Execute(&body, map[string]string{"Puzzles": puzzles, "Start": strings.TrimSpace(read(pages, "pages/_start.html")), "Facts": year.facts(), "Year": year.draw(), "Releases": releases(site)}))
 		write(strings.TrimPrefix(p.Path(), "/")+"index.html", render(p, body.String(), graph(p, site)))
 		fmt.Fprintf(&index, "<url><loc>%s</loc></url>\n", html.EscapeString(Base+p.Path()))
 	}
