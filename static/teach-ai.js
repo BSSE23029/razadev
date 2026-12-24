@@ -66,12 +66,12 @@ function guess() {
 function gallery() {
   sets.forEach((s, k) => all('.set')[k].replaceChildren(...s.map((L, i) => {
     const b = document.createElement('button'), c = document.createElement('canvas'); b.type = 'button'; c.width = c.height = 80; b.append(c);
-    b.setAttribute('aria-label', `Remove ${name(k)} ${i + 1}`); b.title = 'Remove'; b.onclick = () => { if (teaching) return; s.splice(i, 1); gallery(); };
+    b.setAttribute('aria-label', `Remove ${name(k)} ${i + 1}`); b.title = 'Remove'; b.onclick = () => { if (teaching) return; s.splice(i, 1); if (brain && s.length < NEED) forget(); gallery(); };
     paint(c.getContext('2d'), L, 80, 6, ink()); return b;
   })));
   names.forEach((_, i) => { all('#ab button')[i].textContent = 'It is: ' + name(i); all('.n' + i).forEach(b => b.textContent = name(i)); });
   $('#at').disabled = !!teaching || sets.some(s => s.length < NEED); $('#at').textContent = brain ? 'Teach it again' : 'Teach it';
-  $('#aq').hidden = !brain; $('#ae').hidden = !!brain;
+  $('#aq').hidden = !brain; $('#ae').hidden = !!brain; $('#ar').hidden = !brain && !sets[0].length && !sets[1].length;
   hint();
 }
 function memory() {
@@ -100,6 +100,18 @@ async function teach() {
   brain = net; teaching = 0; gallery(); memory();
   if (lines.length) guess(); else say('Ready. Test me.', `I practised on ${data.length} versions of your ${sets[0].length + sets[1].length} drawings. Draw either one and I will guess.`);
 }
+// Without enough drawings behind it, what it learned no longer means anything.
+function forget() {
+  brain = null; teaching = 0; $('#aw').hidden = true;
+  if (sets[0].length + sets[1].length) say('It has forgotten', `It needs at least ${NEED} drawings of each to learn again.`); else say('It knows nothing yet', 'Give it at least three drawings of each.');
+}
+// A new version of one of the visitor's own drawings: turned, stretched and a little unsteady.
+function vary(L) {
+  const a = rnd(.3, -.3), c = Math.cos(a), s = Math.sin(a), sx = rnd(1.15, .8), sy = rnd(1.15, .8), w = () => rnd(.008, -.008);
+  const M = L.map(l => l.map(([x, y]) => [((x - .5) * c - (y - .5) * s) * sx + w(), ((x - .5) * s + (y - .5) * c) * sy + w()])), P = M.flat();
+  const mid = k => (Math.min(...P.map(p => p[k])) + Math.max(...P.map(p => p[k]))) / 2, mx = mid(0), my = mid(1), k = Math.min(1, .42 / Math.max(...P.map(([x, y]) => Math.max(Math.abs(x - mx), Math.abs(y - my))), .01));
+  return M.map(l => l.map(([x, y]) => [(x - mx) * k + .5, (y - my) * k + .5]));
+}
 function save(k) {
   if (!lines.length || teaching) return;
   sets[k].push(lines); lines = []; show(); gallery();
@@ -123,7 +135,8 @@ all('#ab button').slice(0, 2).forEach((b, i) => b.onclick = () => save(i));
 $('#ac').onclick = () => { lines = []; show(); hint(); if (brain) say('Ready. Test me.', 'Draw either one and I will guess.'); };
 $('#at').onclick = teach;
 $('#ae').onclick = () => { if (teaching) return; names[0].value = 'Circle'; names[1].value = 'Cross'; for (const k of [0, 1]) while (sets[k].length < 5) sets[k].push(sample(k)); gallery(); say('Enough to start', 'Press Teach it.'); };
-$('#aq').onclick = () => { if (!brain || teaching) return; lines = sample(Math.random() < .5 ? 0 : 1); pad.dataset.test = 1; show(); guess(); };
+$('#aq').onclick = () => { if (!brain || teaching) return; const s = sets[Math.random() < .5 ? 0 : 1]; lines = vary(s[Math.random() * s.length | 0]); pad.dataset.test = 1; show(); guess(); };
+$('#ar').onclick = () => { sets[0] = []; sets[1] = []; lines = []; drawing = false; names[0].value = 'Circle'; names[1].value = 'Cross'; delete pad.dataset.test; forget(); show(); gallery(); };
 names.forEach(n => n.oninput = () => { all('#ab button').slice(0, 2).forEach((b, i) => b.textContent = 'It is: ' + name(i)); all('.n0').forEach(b => b.textContent = name(0)); all('.n1').forEach(b => b.textContent = name(1)); guess(); });
 new MutationObserver(() => { show(); gallery(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-t']});
 gallery();
